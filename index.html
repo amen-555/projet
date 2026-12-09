@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BaseConvert - Convertisseur de bases numériques</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    
+    
+      
+    <div class="container">
+        <h1 class="welcom-title">⚜️bienvenu chez le royaume de Amen Rayen et Yassine⚜️</h1>
+      <!-- Header -->
+      <header class="header">
+        <div class="logo-icon">🧮</div>
+        <div class="logo-text">
+          <h1>BaseConvert</h1>
+          <p>Convertisseur de bases numériques</p>
+        </div>
+      </header>
+      <!-- Main Grid -->
+      <main class="main-grid">
+        <!-- Left Column: Converter & History -->
+        <div class="left-column">
+          <!-- Mode Défi Card -->
+          <section class="card main-card">
+            <div class="card-header"></div>
+            <span class="badge-mode">⚡ Mode Défi 🏆</span>
+            <span class="badge-score">⭐ Score : <strong id="score">0</strong></span>
+            </div>
+            
+            <div class="form-group">
+            <label for="numberInput">Entrez votre nombre :</label>
+            <input type="text" id="numberInput" placeholder="Ex: 1010" value="1010">
+            </div>
+            
+            <div class="select-row">
+            <div class="form-group">
+            <label for="fromBase">Base de départ :</label>
+            <select id="fromBase">
+            <option value="2" selected>Binaire (2)</option>
+            <option value="8">Octal (8)</option>
+            <option value="10">Décimal (10)</option>
+            <option value="16">Hexadécimal (16)</option>
+            </select>
+            </div>
+            
+            <div class="form-group">
+            <label for="toBase">Base d'arrivée :</label>
+            <select id="toBase">
+            <option value="2">Binaire (2)</option>
+            <option value="8">Octal (8)</option>
+            <option value="10" selected>Décimal (10)</option>
+            <option value="16">Hexadécimal (16)</option>
+            </select>
+            </div>
+            </div>
+            
+            <button id="convertBtn" class="btn-primary">🔄 Convertir (Direct)</button>
+            
+            <!-- Mission / Quiz Section -->
+            <div class="mission-box">
+            <div class="mission-title">
+            <span class="question-icon">?</span>
+            <div>
+            <strong>Votre mission :</strong>
+            <p>Quel est le résultat de la conversion ?</p>
+            </div>
+            </div>
+            <div class="mission-input-group">
+            <input type="text" id="userAnswer" placeholder="✏️ Entrez votre réponse...">
+            <button id="verifyBtn" class="btn-verify">Vérifier ✓</button>
+            </div>
+            </div>
+            </section>
+            
+            <!-- Historique Card -->
+            <section class="card history-card">
+            <div class="history-header">
+            <h3>🕒 Historique des conversions</h3>
+            <button id="clearHistoryBtn" class="btn-small">Tout effacer</button>
+            </div>
+            <div class="table-wrapper">
+            <table>
+            <thead>
+            <tr>
+            <th>Nombre</th>
+            <th>Base de départ</th>
+            <th>Base d'arrivée</th>
+            <th>Résultat</th>
+            <th>Date</th>
+            <th></th>
+            </tr>
+            </thead>
+            <tbody id="historyBody">
+            <!-- Les lignes s'ajoutent ici via JS -->
+            </tbody>
+            </table>
+            </div>
+            </section>
+            </div>
+            
+            <!-- Right Column: Alerts & Info -->
+            <div class="right-column">
+            <!-- Alert Bravo (Cachée par défaut) -->
+            <div id="alertSuccess" class="alert alert-success hidden">
+            <div class="alert-icon">✓</div>
+            <div class="alert-content">
+            <h4>Bravo ! 🎉</h4>
+            <p>Votre réponse est parfaite !</p>
+            <small>Vous avez gagné +1 point !</small>
+            </div>
+            <button class="close-alert" onclick="hideAlerts()">×</button>
+            </div>
+            
+            <!-- Alert Erreur (Cachée par défaut) -->
+            <div id="alertError" class="alert alert-error hidden">
+            <div class="alert-icon">✕</div>
+            <div class="alert-content">
+            <h4>Pas de souci ! 💪</h4>
+            <p>La bonne réponse est : <strong id="correctAnswerText">10</strong></p>
+            <small>❤️ Serveur à apprendre !</small>
+            </div>
+            <button class="close-alert" onclick="hideAlerts()">×</button>
+            </div>
+            
+            <!-- Informations utiles Card -->
+            <section class="card info-card">
+            <div class="info-header">
+            <span class="info-icon">i</span>
+            <h3>Informations utiles</h3>
+            <span class="bulb">💡</span>
+            </div>
+            <ul class="info-list">
+            <li><strong>Base 2 :</strong> Chiffres 0 et 1</li>
+            <li><strong>Base 8 :</strong> Chiffres de 0 à 7</li>
+            <li><strong>Base 10 :</strong> Chiffres de 0 à 9</li>
+            <li><strong>Base 16 :</strong> Chiffres de 0 à 9 et A à F</li>
+            </ul>
+            </section>
+            </div>
+            </main>
+            </div>
+            
+            <script src="script.js"></script>
+            </body>
+            </html>
